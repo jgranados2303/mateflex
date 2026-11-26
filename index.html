@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MateFlex Ecuador</title>
+<meta name="description" content="MateFlex Ecuador: aplicación móvil para fortalecer competencias matemáticas en EGB y BGU, alineada al currículo ecuatoriano, con evaluación formativa y modo de conectividad limitada.">
+<meta property="og:title" content="MateFlex Ecuador — Matemática móvil">
+<meta property="og:description" content="Aprendizaje autónomo y evaluación formativa en Matemática para EGB y BGU, diseñado para la conectividad real de las instituciones ecuatorianas.">
+<meta property="og:image" content="profe-john.webp">
+<meta name="theme-color" content="#002D62">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --marino:#002D62; --marino-2:#0a3d7a; --celeste:#00A8E8; --celeste-claro:#d9f3fc;
+  --papel:#f6f8fb; --tinta:#0f1b2d; --suave:#4a5a70; --linea:#d6deea; --blanco:#fff;
+  --ok:#0b7a4b; --ok-bg:#e3f5ec; --error:#a8322a; --error-bg:#fbe9e7; --aviso:#8a5a00; --aviso-bg:#fff4dc;
+  --radio:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+img{max-width:100%;display:block}
+a{color:var(--marino-2)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em;color:var(--marino)}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+h3{font-size:1.25rem}
+.contenedor{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.85em}
+.salto{position:absolute;left:-999px}.salto:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:99}
+
+/* Navegación */
+header.barra{position:sticky;top:0;z-index:20;background:rgba(0,45,98,.97);backdrop-filter:blur(6px)}
+.barra .contenedor{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:Fraunces,serif;font-weight:800;font-size:1.25rem}
+.marca svg{width:34px;height:34px}
+nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+nav a{color:#dbe7f5;text-decoration:none;padding:10px 12px;border-radius:8px;display:block;min-height:44px}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;min-height:44px;padding:0 14px;font:inherit}
+@media(max-width:860px){
+  .menu-btn{display:block}
+  nav{position:absolute;top:64px;left:0;right:0;background:var(--marino);display:none}
+  nav.abierto{display:block}
+  nav ul{flex-direction:column;padding:8px 16px 16px}
+}
+
+/* Hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(0,168,232,.35),transparent 60%),var(--marino);color:#e9f1fb;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.hero .contenedor{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:72px;position:relative;z-index:1}
+.etiqueta{display:inline-block;background:rgba(0,168,232,.18);color:#bfeafb;border:1px solid rgba(0,168,232,.5);padding:4px 12px;border-radius:999px;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{color:#fff;font-size:clamp(2.4rem,5.6vw,4.2rem);margin:.35em 0 .3em}
+.hero h1 em{font-style:normal;color:var(--celeste)}
+.hero p.lead{font-size:1.18rem;max-width:36em;color:#d2e1f2}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn-primario{background:var(--celeste);color:var(--marino)}
+.btn-primario:hover{background:#2bbcf2}
+.btn-borde{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
+.btn-borde:hover{background:rgba(255,255,255,.08)}
+.profe{position:relative;justify-self:center}
+.profe img{width:min(340px,80vw);height:auto;aspect-ratio:1;border-radius:50%;background:#fff;border:6px solid var(--celeste);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.globo{position:absolute;left:-30px;bottom:24px;background:#fff;color:var(--marino);padding:10px 14px;border-radius:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:220px;font-size:.95rem}
+.globo::after{content:"";position:absolute;right:-8px;top:18px;border:8px solid transparent;border-left-color:#fff;border-right:0}
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.15);border-radius:var(--radio);overflow:hidden;margin-top:40px}
+.cifras div{background:rgba(0,30,70,.6);padding:16px}
+.cifras b{display:block;font-family:Fraunces,serif;font-size:1.6rem;color:#fff}
+.cifras span{font-size:.88rem;color:#b9cde4}
+@media(max-width:860px){
+  .hero .contenedor{grid-template-columns:1fr;padding-top:40px}
+  .profe{order:-1}.profe img{width:200px}.globo{display:none}
+  .cifras{grid-template-columns:repeat(2,1fr)}
+}
+
+section{padding:80px 0}
+.intro{max-width:46em;color:var(--suave);font-size:1.08rem;margin-bottom:36px}
+.kicker{font-family:"JetBrains Mono",monospace;color:var(--celeste);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:8px;font-weight:500}
+.kicker.oscuro{color:#007fb0}
+
+/* Secuencia de unidad */
+.secuencia{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:paso;position:relative}
+.paso{background:#fff;border:1px solid var(--linea);padding:24px;position:relative}
+.paso:first-child{border-radius:var(--radio) 0 0 var(--radio)}
+.paso:last-child{border-radius:0 var(--radio) var(--radio) 0}
+.paso+.paso{border-left:0}
+.paso .n{font-family:Fraunces,serif;font-size:2.4rem;color:var(--celeste);line-height:1;font-weight:800}
+.paso h3{margin:.4em 0 .3em}
+.paso p{margin:0;color:var(--suave);font-size:.97rem}
+.paso .ref{display:block;margin-top:12px;font-size:.8rem;color:#7a8aa0}
+@media(max-width:860px){.secuencia{grid-template-columns:1fr 1fr}.paso{border-radius:0!important;border-left:1px solid var(--linea)!important}}
+@media(max-width:520px){.secuencia{grid-template-columns:1fr}}
+
+/* Demo */
+.demo{background:#fff;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.pestanas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.pestana{min-height:48px;padding:0 18px;border-radius:10px;border:2px solid var(--linea);background:var(--papel);color:var(--marino);font:700 1rem "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.pestana[aria-selected="true"]{background:var(--marino);border-color:var(--marino);color:#fff}
+.panel-demo{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+@media(max-width:900px){.panel-demo{grid-template-columns:1fr}}
+.tarjeta{background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);padding:24px}
+.situacion{background:var(--celeste-claro);border-left:4px solid var(--celeste);padding:12px 16px;border-radius:0 10px 10px 0;margin:0 0 16px;font-size:.98rem}
+.lectura{font-family:Fraunces,serif;font-size:1.8rem;color:var(--marino);text-align:center;margin:8px 0}
+input[type=range]{width:100%;accent-color:var(--celeste);height:36px}
+svg.grafica{width:100%;height:auto;background:#fff;border:1px solid var(--linea);border-radius:10px}
+table.datos{width:100%;border-collapse:collapse;margin-top:16px;font-size:.95rem;background:#fff}
+table.datos th{background:var(--marino);color:#fff;text-align:left;padding:8px;font-weight:700}
+table.datos td{padding:8px;border-bottom:1px solid var(--linea)}
+table.datos tr.actual td{background:rgba(0,168,232,.15);font-weight:700}
+label.campo{display:block;font-weight:700;margin:16px 0 6px;color:var(--marino)}
+textarea{width:100%;min-height:84px;border:1px solid #b8c4d6;border-radius:10px;padding:10px;font:inherit}
+.ayuda{font-size:.85rem;color:var(--suave);margin-top:4px}
+.alineacion dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.93rem}
+.alineacion dt{font-weight:700;color:var(--marino)}
+.alineacion dd{margin:0;color:var(--suave)}
+.sello{display:inline-flex;gap:6px;align-items:center;background:var(--aviso-bg);color:var(--aviso);border-radius:8px;padding:6px 10px;font-size:.85rem;margin-top:14px}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:700;color:var(--marino);margin-bottom:10px;font-size:1.05rem}
+.opcion{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border:2px solid var(--linea);border-radius:10px;margin-bottom:8px;cursor:pointer;background:#fff}
+.opcion:has(input:checked){border-color:var(--celeste);background:var(--celeste-claro)}
+.opcion input{width:20px;height:20px;accent-color:var(--marino)}
+.retro{margin-top:14px;padding:12px 14px;border-radius:10px;display:none;gap:10px}
+.retro.visible{display:flex}
+.retro.ok{background:var(--ok-bg);color:var(--ok)}
+.retro.mal{background:var(--error-bg);color:var(--error)}
+.retro.pista{background:var(--aviso-bg);color:var(--aviso)}
+.retro strong{display:block}
+.fila-btn{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn-marino{background:var(--marino);color:#fff}
+.btn-claro{background:#fff;color:var(--marino);border-color:var(--linea)}
+
+/* Roles */
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:960px){.roles{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.roles{grid-template-columns:1fr}}
+.rol{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:24px;border-top:5px solid var(--celeste)}
+.rol:nth-child(2){border-top-color:var(--marino)}
+.rol:nth-child(3){border-top-color:#5b8fc7}
+.rol:nth-child(4){border-top-color:#9aa9bd}
+.rol ul{padding-left:18px;margin:.5em 0 0;color:var(--suave);font-size:.95rem}
+.rol li{margin-bottom:6px}
+.icono{width:44px;height:44px;border-radius:12px;background:var(--celeste-claro);display:grid;place-items:center;margin-bottom:12px}
+.icono svg{width:24px;height:24px;stroke:var(--marino);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Conectividad */
+.oscura{background:var(--marino);color:#d2e1f2}
+.oscura h2,.oscura h3{color:#fff}
+.oscura .intro{color:#b9cde4}
+.flujo{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:stretch}
+.flujo .etapa{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:16px;position:relative}
+.flujo .etapa b{color:#fff;display:block;margin-bottom:4px}
+.flujo .etapa span{font-size:.9rem}
+.flujo .etapa:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--celeste);font-weight:700}
+@media(max-width:860px){.flujo{grid-template-columns:1fr}.flujo .etapa:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-16px;transform:none}}
+.estados{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.estado{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--tinta);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.92rem}
+.estado i{width:12px;height:12px;border-radius:50%;display:inline-block}
+
+/* Principios */
+.principios{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.principios{grid-template-columns:1fr}}
+.principio{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:24px}
+.principio p{color:var(--suave);margin:0;font-size:.97rem}
+
+/* Matriz */
+.tabla-scroll{overflow-x:auto;border-radius:var(--radio);border:1px solid var(--linea);background:#fff}
+table.matriz{width:100%;border-collapse:collapse;min-width:620px}
+table.matriz th,table.matriz td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--linea);font-size:.95rem;vertical-align:top}
+table.matriz th{background:#eef3f9;color:var(--marino)}
+table.matriz tr:last-child td{border-bottom:0}
+
+/* Estado del proyecto */
+.hoja{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.hoja{grid-template-columns:1fr}}
+.hoja .tarjeta h3{display:flex;align-items:center;gap:8px}
+.hoja ul{margin:0;padding-left:18px;color:var(--suave);font-size:.95rem}
+.hecho{color:var(--ok)}.pend{color:var(--aviso)}
+
+/* Autor */
+.autor{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;background:#fff;border:1px solid var(--linea);border-radius:20px;padding:32px}
+.autor img{width:150px;height:auto;aspect-ratio:1;border-radius:50%;border:4px solid var(--celeste);background:#fff}
+.autor p{color:var(--suave);margin:.4em 0}
+@media(max-width:640px){.autor{grid-template-columns:1fr;text-align:center}.autor img{margin:0 auto}}
+
+footer{background:#001a3a;color:#9fb3cc;padding:40px 0;font-size:.92rem}
+footer .contenedor{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:#cfe6f7}
+:focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="#inicio" aria-label="MateFlex Ecuador, inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#00A8E8"/><path d="M9 29 L17 17 L23 23 L31 11" stroke="#002D62" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="11" r="3.5" fill="#fff"/></svg>
+      MateFlex
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#unidad">La unidad</a></li>
+        <li><a href="#demo">Pruébalo</a></li>
+        <li><a href="#roles">Roles</a></li>
+        <li><a href="#conectividad">Sin conexión</a></li>
+        <li><a href="#curriculo">Currículo</a></li>
+        <li><a href="#proyecto">Proyecto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="hero" id="inicio" style="padding:0">
+  <div class="contenedor">
+    <div>
+      <span class="etiqueta">Matemática móvil · EGB y BGU</span>
+      <h1>Aprender Matemática <em>resolviendo</em> problemas del Ecuador real.</h1>
+      <p class="lead">MateFlex Ecuador es una aplicación educativa que articula microvideos, fichas, exploraciones interactivas y evaluación formativa, alineada al currículo nacional y diseñada para funcionar con la conectividad que de verdad tienen nuestras instituciones.</p>
+      <div class="acciones">
+        <a class="btn btn-primario" href="#demo">Probar una actividad</a>
+        <a class="btn btn-borde" href="#proyecto">Ver el estado del proyecto</a>
+      </div>
+      <div class="cifras" role="list">
+        <div role="listitem"><b>4</b><span>roles con permisos propios</span></div>
+        <div role="listitem"><b>4</b><span>tipos de recurso por unidad</span></div>
+        <div role="listitem"><b>Offline</b><span>descarga y sincronización diferida</span></div>
+        <div role="listitem"><b>LOPDP</b><span>protección de datos desde el diseño</span></div>
+      </div>
+    </div>
+    <div class="profe">
+      <picture>
+        <img src="profe-john.webp" alt="Ilustración del Profe John señalando hacia arriba y sosteniendo una tableta con una gráfica" width="432" height="432">
+      </picture>
+      <div class="globo">¿Qué número se mantiene igual en todas las filas?</div>
+    </div>
+  </div>
+</section>
+
+<section id="unidad">
+  <div class="contenedor">
+    <span class="kicker oscuro">Cómo se organiza una unidad</span>
+    <h2>Una secuencia flexible, no un guion cerrado</h2>
+    <p class="intro">Cada unidad parte de una situación contextualizada y ofrece cuatro tipos de recurso. El docente decide el orden, la duración y el nivel de apoyo: la secuencia acompaña la planificación, no la reemplaza.</p>
+    <div class="secuencia">
+      <article class="paso"><div class="n">01</div><h3>Microvideo</h3><p>De 3 a 5 minutos, con preguntas de pausa y transcripción como alternativa textual.</p><span class="ref mono">§2.1 expediente</span></article>
+      <article class="paso"><div class="n">02</div><h3>Ficha de trabajo</h3><p>Propósito, desarrollo, argumentación, autoevaluación y una tarea para trabajar en familia.</p><span class="ref mono">§2.2 expediente</span></article>
+      <article class="paso"><div class="n">03</div><h3>Exploración</h3><p>Simuladores con tabla, gráfica y conjetura. La interacción no se registra como evidencia.</p><span class="ref mono">§2.3 expediente</span></article>
+      <article class="paso"><div class="n">04</div><h3>Evaluación formativa</h3><p>Selección, respuesta numérica y respuesta abierta, con retroalimentación sobre el proceso, pistas y reintentos.</p><span class="ref mono">§2.4 expediente</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="contenedor">
+    <span class="kicker oscuro">Pruébalo aquí</span>
+    <h2>Dos actividades de las unidades de demostración</h2>
+    <p class="intro">Son las mismas exploraciones e ítems que trae la aplicación. Mueve el control, observa la tabla y responde. Nada de lo que hagas en esta página se guarda ni se envía.</p>
+
+    <div class="pestanas" role="tablist" aria-label="Unidad de demostración">
+      <button class="pestana" role="tab" id="tab-egb" aria-selected="true" aria-controls="panel" data-u="egb">8.º EGB · Proporcionalidad</button>
+      <button class="pestana" role="tab" id="tab-bgu" aria-selected="false" aria-controls="panel" data-u="bgu">1.º BGU · Función lineal</button>
+    </div>
+
+    <div class="panel-demo" id="panel" role="tabpanel" aria-labelledby="tab-egb">
+      <div class="tarjeta">
+        <h3 id="d-titulo">Simulador: fundas y costo</h3>
+        <p class="situacion" id="d-situacion"></p>
+        <p id="d-consigna" style="margin-top:0"></p>
+        <p class="lectura" id="d-lectura" aria-live="polite"></p>
+        <label for="d-x" class="mono" id="d-label">Cantidad</label>
+        <input type="range" id="d-x" min="0" max="12" step="1" value="3">
+        <svg class="grafica" id="d-svg" viewBox="0 0 400 220" role="img" aria-label="Gráfica de la relación"></svg>
+        <table class="datos" id="d-tabla" aria-label="Tabla de valores"></table>
+        <label class="campo" for="d-conj">Mi conjetura</label>
+        <textarea id="d-conj" placeholder="Escribe lo que observas…"></textarea>
+        <p class="ayuda">En la aplicación, la conjetura se comparte en clase o en la ficha.</p>
+      </div>
+
+      <div style="display:grid;gap:20px;align-content:start">
+        <div class="tarjeta">
+          <fieldset id="d-item">
+            <legend id="d-enunciado"></legend>
+            <div id="d-opciones"></div>
+          </fieldset>
+          <div class="fila-btn">
+            <button class="btn btn-marino" id="d-comprobar">Comprobar</button>
+            <button class="btn btn-claro" id="d-pista">Ver pista</button>
+          </div>
+          <div class="retro" id="d-retro" role="status" aria-live="polite"><span aria-hidden="true" id="d-retro-ico"></span><div><strong id="d-retro-t"></strong><span id="d-retro-x"></span></div></div>
+          <p class="ayuda" id="d-intentos"></p>
+        </div>
+        <div class="tarjeta alineacion">
+          <h3>Alineación curricular de la unidad</h3>
+          <dl id="d-alin"></dl>
+          <span class="sello">⚠ Pendiente de validación con el currículo oficial del grado o curso</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roles">
+  <div class="contenedor">
+    <span class="kicker oscuro">Un espacio para cada actor</span>
+    <h2>Cuatro roles, cuatro responsabilidades</h2>
+    <p class="intro">Los permisos se aplican por rol y por curso. Cada persona ve solo lo que necesita para cumplir su función pedagógica.</p>
+    <div class="roles">
+      <article class="rol"><div class="icono"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><h3>Estudiante</h3><ul><li>Unidades de su grado o curso</li><li>Descarga autorizada para usar sin conexión</li><li>Reintentos con pistas y retroalimentación</li><li>Indicador visible de sincronización</li></ul></article>
+      <article class="rol"><div class="icono"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M7 12l3-3 3 2 4-4"/></svg></div><h3>Docente</h3><ul><li>Panel por estudiante y por destreza</li><li>Datos de uso separados de las evidencias</li><li>Interpretación pedagógica propia</li><li>Exportación CSV</li></ul></article>
+      <article class="rol"><div class="icono"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 20c0-2 1-4 4-4"/></svg></div><h3>Representante</h3><ul><li>Recibe solo mensajes aprobados por el docente</li><li>Flujo plantilla → borrador → aprobación</li><li>Sin etiquetas automáticas sobre su representado</li></ul></article>
+      <article class="rol"><div class="icono"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Administración</h3><ul><li>Indicadores agregados del proyecto</li><li>Registro de accesos y auditoría</li><li>Gestión institucional de cursos</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="oscura" id="conectividad">
+  <div class="contenedor">
+    <span class="kicker">Modo de conectividad limitada</span>
+    <h2>Diseñada primero para la conectividad real</h2>
+    <p class="intro">En muchas instituciones la conexión es intermitente. MateFlex guarda primero en el dispositivo y sincroniza después, sin perder respuestas ni duplicarlas.</p>
+    <div class="flujo">
+      <div class="etapa"><b>1 · Descargar</b><span>El usuario autoriza qué unidades guardar en el dispositivo.</span></div>
+      <div class="etapa"><b>2 · Trabajar</b><span>Las actividades funcionan sin conexión.</span></div>
+      <div class="etapa"><b>3 · Encolar</b><span>Cada respuesta se guarda localmente en una cola persistente.</span></div>
+      <div class="etapa"><b>4 · Sincronizar</b><span>Envío idempotente cuando vuelve la red; el servidor recalcula la corrección.</span></div>
+      <div class="etapa"><b>5 · Resolver</b><span>Si hay conflictos, el estudiante elige qué versión conservar.</span></div>
+    </div>
+    <div class="estados" aria-label="Estados de sincronización">
+      <span class="estado"><i style="background:#0b7a4b"></i>✓ Sincronizado</span>
+      <span class="estado"><i style="background:#c98a00"></i>⏳ Pendiente</span>
+      <span class="estado"><i style="background:#a8322a"></i>⚠ Con error</span>
+    </div>
+  </div>
+</section>
+
+<section id="principios">
+  <div class="contenedor">
+    <span class="kicker oscuro">Principios de diseño</span>
+    <h2>La tecnología al servicio del juicio docente</h2>
+    <div class="principios" style="margin-top:28px">
+      <div class="principio"><h3>Evaluación formativa</h3><p>La retroalimentación describe el procedimiento y propone el siguiente paso, en lugar de limitarse a un “correcto” o “incorrecto”.</p></div>
+      <div class="principio"><h3>Gamificación en su lugar</h3><p>Motiva la autonomía sin convertirse en el centro del aprendizaje ni en un sistema de clasificación de estudiantes.</p></div>
+      <div class="principio"><h3>Accesibilidad</h3><p>Estados con icono y texto, botones de al menos 48 px, contraste azul marino y celeste y etiquetas semánticas para lectores de pantalla.</p></div>
+      <div class="principio"><h3>Bajo consumo de datos</h3><p>Recursos livianos, descarga anticipada y alternativas textuales para cada microvideo.</p></div>
+      <div class="principio"><h3>Privacidad desde el diseño</h3><p>PIN con sal y estiramiento, sesiones que expiran, perfil mínimo y borrado local al cerrar sesión, conforme a la LOPDP.</p></div>
+      <div class="principio"><h3>Sin etiquetas automáticas</h3><p>Los datos de uso nunca se confunden con evidencias de aprendizaje; la interpretación es responsabilidad del docente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="curriculo" style="background:#fff;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)">
+  <div class="contenedor">
+    <span class="kicker oscuro">Marco curricular ecuatoriano</span>
+    <h2>Cada recurso, anclado al currículo nacional</h2>
+    <p class="intro">MateFlex usa como referencia el currículo vigente del Ministerio de Educación y el Currículo Priorizado con énfasis en competencias comunicacionales, matemáticas, digitales y socioemocionales. No inventa códigos curriculares: cada campo se valida contra la fuente oficial.</p>
+    <div class="tabla-scroll">
+      <table class="matriz">
+        <thead><tr><th>Campo en MateFlex</th><th>Uso pedagógico</th><th>Validación requerida</th></tr></thead>
+        <tbody>
+          <tr><td>Nivel y subnivel</td><td>EGB o BGU; subnivel correspondiente</td><td>Institución y currículo oficial aplicable</td></tr>
+          <tr><td>Grado o curso</td><td>Filtra recursos y dificultad</td><td>Docente responsable de la planificación</td></tr>
+          <tr><td>Destreza con criterios de desempeño</td><td>Define el aprendizaje esperado</td><td>Fuente curricular oficial</td></tr>
+          <tr><td>Criterio e indicador de evaluación</td><td>Orienta evidencias e instrumentos</td><td>Coherencia con la evaluación del nivel</td></tr>
+          <tr><td>Competencia priorizada</td><td>Integra lo matemático, digital y socioemocional</td><td>Plan institucional y contexto del grupo</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="proyecto">
+  <div class="contenedor">
+    <span class="kicker oscuro">Estado del proyecto</span>
+    <h2>Prototipo funcional en dos capas, rumbo a un piloto</h2>
+    <p class="intro">La aplicación móvil (Flutter) consume una API REST propia con autenticación por token, permisos por rol y auditoría. Antes de llegar a producción quedan validaciones que no dependen solo de la tecnología.</p>
+    <div class="hoja">
+      <div class="tarjeta"><h3><span class="hecho">✓</span> Implementado</h3><ul><li>Presentación por rol y modo sin conexión</li><li>API REST con permisos y auditoría</li><li>Evaluación formativa con recálculo en servidor</li><li>Panel docente y mensajes a representantes</li><li>Pruebas automatizadas en ambas capas</li></ul></div>
+      <div class="tarjeta"><h3><span class="pend">◔</span> Por validar</h3><ul><li><b>Curricular:</b> destrezas, criterios e indicadores con docentes y el currículo oficial</li><li><b>Jurídico:</b> consentimientos, plazos de retención y derechos según la LOPDP</li></ul></div>
+      <div class="tarjeta"><h3><span class="pend">◔</span> Para producción</h3><ul><li>HTTPS y base de datos gestionada con cifrado</li><li>Almacenamiento seguro del token en el dispositivo</li><li>Producción de microvideos con subtítulos</li><li>Piloto pequeño con medición pedagógica y técnica</li></ul></div>
+    </div>
+    <p class="ayuda" style="margin-top:20px">Los contenidos, personas, institución y precios que aparecen en la demostración son ficticios o didácticos.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="contenedor">
+    <div class="autor">
+      <picture><img src="profe-john.webp" alt="" width="432" height="432"></picture>
+      <div>
+        <span class="kicker oscuro">Autoría y dirección pedagógica</span>
+        <h3 style="font-size:1.6rem">Dr. John Fernando Granados Romero</h3>
+        <p>Docente titular e investigador de posgrado en la Universidad de Guayaquil y la Universidad Bolivariana del Ecuador. Ph.D. en Ciencias Pedagógicas, especialista en diseño curricular tecno-pedagógico, entornos virtuales de aprendizaje, gamificación e inteligencia artificial en la educación.</p>
+        <p>MateFlex Ecuador forma parte del ecosistema <b>ProfeJohn.educa</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <div><b style="color:#fff">MateFlex Ecuador</b> · Matemática móvil para EGB y BGU<br>Expediente técnico v2.0 Ecuador · junio de 2026</div>
+    <div>Referencias: <a href="https://recursos.educacion.gob.ec/red/curriculo/" rel="noopener">Currículo — Ministerio de Educación del Ecuador</a><br>© 2026 Dr. John F. Granados Romero · ProfeJohn.educa</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('menu');
+  btn.addEventListener('click',function(){var a=nav.classList.toggle('abierto');btn.setAttribute('aria-expanded',a)});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('abierto');btn.setAttribute('aria-expanded',false)}});
+
+  var U={
+    egb:{titulo:'Simulador: fundas y costo',situacion:'En la feria del barrio, una familia vende naranjilla en fundas. 3 fundas cuestan 2,40 USD. Quieren preparar un cartel con los precios para distintas cantidades. (Precios didácticos simulados).',
+      consigna:'Mueve el control y observa la tabla. Formula una conjetura: ¿cómo cambia el costo cuando cambia el número de fundas?',
+      m:0.8,b:0,ex:'fundas',ey:'USD',maxX:12,x0:3,
+      item:{enunciado:'Si 3 fundas cuestan 2,40 USD, ¿cuánto cuestan 5 fundas?',pista:'Calcula primero el costo de una funda.',
+        op:[['4,00 USD',1,'Encontraste el valor de una funda (0,80) y lo multiplicaste por 5. ¿Podrías comprobarlo con otra estrategia, por ejemplo, sumando el costo de 3 y de 2 fundas?'],
+            ['4,40 USD',0,'Identificaste que hay 2 fundas más. Revisa: sumaste 2 al costo, pero 2 fundas no cuestan 2 USD. ¿Cuánto cuesta una sola funda? Calcúlalo y vuelve a intentar.'],
+            ['3,20 USD',0,'Usaste bien el precio de una funda (0,80). Revisa cuántas fundas sumaste: 2,40 + 0,80 corresponde a 4 fundas, no a 5.'],
+            ['12,00 USD',0,'Multiplicaste por 5, pero 2,40 es el costo de 3 fundas, no de una. ¿Qué debes hacer primero para obtener el precio unitario?']]},
+      alin:[['Grado','8.º EGB · Subnivel Superior'],['Objetivo','Resolver problemas de la vida cotidiana que involucran magnitudes directamente proporcionales.'],['Destreza','Reconocer y aplicar la proporcionalidad directa en situaciones de compra y venta, usando tablas, razones y la constante de proporcionalidad.'],['Indicador','Explica, con una representación (tabla o razón), por qué dos magnitudes son directamente proporcionales.'],['Competencias','Matemática · Comunicacional · Digital']]},
+    bgu:{titulo:'Simulador: costo por kilómetro',situacion:'Un servicio de transporte cobra 1,50 USD al subir y 0,40 USD por cada kilómetro recorrido. (Tarifas didácticas simuladas).',
+      consigna:'Cambia la distancia y observa cómo varía el costo. ¿Es proporcional? Argumenta tu conjetura.',
+      m:0.4,b:1.5,ex:'km',ey:'USD',maxX:20,x0:5,
+      item:{enunciado:'¿Qué función representa el costo C para x kilómetros?',pista:'Identifica qué parte del costo es fija y cuál cambia con cada kilómetro.',
+        op:[['C(x) = 0,40x + 1,50',1,'Relacionaste la parte fija con el intercepto y el costo por km con la pendiente. ¿Cómo cambiaría la función si el costo fijo fuera 2 USD?'],
+            ['C(x) = 1,50x + 0,40',0,'Intercambiaste los papeles: 1,50 se paga una sola vez al subir, no por cada kilómetro. ¿Cuál de los dos valores se multiplica por la distancia?'],
+            ['C(x) = 1,90x',0,'Sumaste el costo fijo y el variable como si ambos dependieran de la distancia. Prueba con x = 0: ¿cuánto pagarías solo por subir?']]},
+      alin:[['Curso','1.º BGU'],['Objetivo','Modelizar situaciones de variación constante mediante funciones lineales.'],['Destreza','Representar una situación de tarifa con una función lineal e interpretar la pendiente y el intercepto en el contexto.'],['Indicador','Interpreta la pendiente y el intercepto de una función lineal en una situación real.'],['Competencias','Matemática · Comunicacional · Digital']]}
+  };
+  var $=function(id){return document.getElementById(id)};
+  var actual,intentos=0;
+  var fmt=function(n){return n.toFixed(2).replace('.',',')};
+  function dibujar(){
+    var u=actual,x=+$('d-x').value,y=u.m*x+u.b;
+    $('d-lectura').textContent=x+' '+u.ex+'  →  '+fmt(y)+' '+u.ey;
+    $('d-x').setAttribute('aria-valuetext',x+' '+u.ex+', '+fmt(y)+' '+u.ey);
+    var W=400,H=220,P=34,maxY=u.m*u.maxX+u.b;
+    var px=function(v){return P+v/u.maxX*(W-P-12)},py=function(v){return H-P-v/maxY*(H-P-14)};
+    var s='';
+    for(var i=0;i<=4;i++){var gy=maxY*i/4;s+='<line x1="'+P+'" x2="'+(W-12)+'" y1="'+py(gy)+'" y2="'+py(gy)+'" stroke="#e5ebf3"/><text x="'+(P-6)+'" y="'+(py(gy)+4)+'" text-anchor="end" font-size="10" fill="#4a5a70">'+fmt(gy)+'</text>'}
+    for(var k=0;k<=u.maxX;k+=u.maxX>12?5:2){s+='<text x="'+px(k)+'" y="'+(H-P+16)+'" text-anchor="middle" font-size="10" fill="#4a5a70">'+k+'</text>'}
+    s+='<line x1="'+P+'" y1="'+(H-P)+'" x2="'+(W-12)+'" y2="'+(H-P)+'" stroke="#4a5a70"/><line x1="'+P+'" y1="10" x2="'+P+'" y2="'+(H-P)+'" stroke="#4a5a70"/>';
+    s+='<text x="'+(W-12)+'" y="'+(H-4)+'" text-anchor="end" font-size="11" fill="#002D62">'+u.ex+'</text><text x="'+(P+4)+'" y="16" font-size="11" fill="#002D62">'+u.ey+'</text>';
+    s+='<line x1="'+px(0)+'" y1="'+py(u.b)+'" x2="'+px(u.maxX)+'" y2="'+py(maxY)+'" stroke="#002D62" stroke-width="3"/>';
+    s+='<line x1="'+px(x)+'" y1="'+py(y)+'" x2="'+px(x)+'" y2="'+(H-P)+'" stroke="#00A8E8" stroke-dasharray="4 3"/>';
+    s+='<circle cx="'+px(x)+'" cy="'+py(y)+'" r="8" fill="#00A8E8" stroke="#002D62" stroke-width="2"/>';
+    $('d-svg').innerHTML=s;
+    $('d-svg').setAttribute('aria-label','Gráfica de '+u.ey+' en función de '+u.ex+'; punto actual: '+x+' '+u.ex+', '+fmt(y)+' '+u.ey);
+    var filas=[0,1,2,3,5,x].filter(function(v,i,a){return a.indexOf(v)===i}).sort(function(a,b){return a-b});
+    var t='<thead><tr><th>'+u.ex+'</th><th>'+u.ey+'</th><th>'+u.ey+' ÷ '+u.ex+'</th></tr></thead><tbody>';
+    filas.forEach(function(v){var yy=u.m*v+u.b;t+='<tr'+(v===x?' class="actual"':'')+'><td>'+v+(v===x?'  ◀':'')+'</td><td>'+fmt(yy)+'</td><td>'+(v===0?'—':fmt(yy/v))+'</td></tr>'});
+    $('d-tabla').innerHTML=t+'</tbody>';
+  }
+  function cargar(clave){
+    actual=U[clave];intentos=0;
+    document.querySelectorAll('.pestana').forEach(function(b){var s=b.dataset.u===clave;b.setAttribute('aria-selected',s);if(s)$('panel').setAttribute('aria-labelledby',b.id)});
+    $('d-titulo').textContent=actual.titulo;$('d-situacion').textContent=actual.situacion;$('d-consigna').textContent=actual.consigna;
+    $('d-label').textContent='Cantidad de '+actual.ex;
+    var r=$('d-x');r.max=actual.maxX;r.value=actual.x0;$('d-conj').value='';
+    $('d-enunciado').textContent=actual.item.enunciado;
+    $('d-opciones').innerHTML=actual.item.op.map(function(o,i){return '<label class="opcion"><input type="radio" name="op" value="'+i+'"> '+o[0]+'</label>'}).join('');
+    $('d-alin').innerHTML=actual.alin.map(function(a){return '<dt>'+a[0]+'</dt><dd>'+a[1]+'</dd>'}).join('');
+    ocultar();$('d-intentos').textContent='';dibujar();
+  }
+  function ocultar(){$('d-retro').className='retro'}
+  function mostrar(tipo,ico,t,x){var r=$('d-retro');r.className='retro visible '+tipo;$('d-retro-ico').textContent=ico;$('d-retro-t').textContent=t;$('d-retro-x').textContent=x}
+  $('d-x').addEventListener('input',dibujar);
+  document.querySelectorAll('.pestana').forEach(function(b){b.addEventListener('click',function(){cargar(b.dataset.u)})});
+  $('d-comprobar').addEventListener('click',function(){
+    var s=document.querySelector('input[name=op]:checked');
+    if(!s){mostrar('pista','ℹ','Elige una opción','Selecciona una respuesta antes de comprobar.');return}
+    intentos++;var o=actual.item.op[+s.value];
+    if(o[1])mostrar('ok','✓','Bien razonado. ',o[2]);else mostrar('mal','↻','Revisemos el procedimiento. ',o[2]);
+    $('d-intentos').textContent='Intentos: '+intentos+'. Puedes volver a intentarlo cuantas veces necesites.';
+  });
+  $('d-pista').addEventListener('click',function(){mostrar('pista','💡','Pista: ',actual.item.pista)});
+  cargar('egb');
+})();
+</script>
+</body>
+</html>
